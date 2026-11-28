@@ -1,7 +1,6 @@
 package com.pyme.manager.pymemanager.unidadMedida.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -12,10 +11,16 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 public class UnidadMedida {
-    
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(nullable = false, unique = true, length = 50)
     private String nombre;
+
+    @Column(nullable = false, unique = true, length = 10)
     private String abreviatura;
+
+    @Column(nullable = false)
     private boolean activo = true;
-    private Producto producto;
 }
