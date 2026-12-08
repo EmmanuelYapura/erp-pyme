@@ -41,6 +41,9 @@ public class Compra {
     @Column(name = "fecha_creacion", nullable = false, insertable = false, updatable = false)
     private LocalDateTime fechaCreacion;
 
+    // Relación 1 a N con DetalleCompra.
+    // CascadeType.PERSIST: al persistir una Compra nueva, se insertan automáticamente todos los detalles asociados en la base de datos.
+    // mappedBy indica la relacion que tiene con el atributo compra para no crear otra clave foranea ni otra table intermedia
     @OneToMany(mappedBy = "compra", cascade = CascadeType.PERSIST)
     private List<DetalleCompra> detalles = new ArrayList<>();
 

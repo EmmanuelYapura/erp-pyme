@@ -9,6 +9,8 @@ import lombok.Setter;
 import java.math.BigDecimal;
 
 @Entity
+// UniqueConstraint: Define una restricción de unicidad compuesta.
+// Indica que la combinacion de compra_id y producto_id debe ser unica
 @Table(name = "detalle_compra",
         uniqueConstraints = {
                 @UniqueConstraint(
